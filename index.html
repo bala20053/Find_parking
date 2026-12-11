@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d6efd">
+  <meta name="description" content="Find parking locations around Coimbatore with Coimbatore Smart Parking Finder.">
+  <title>Coimbatore Smart Parking Finder</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --parking-blue: #0d6efd;
+      --parking-navy: #102a43;
+      --parking-pale: #f2f7ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: #243b53;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .navbar {
+      box-shadow: 0 2px 16px rgba(16, 42, 67, 0.07);
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      width: 2.25rem;
+      height: 2.25rem;
+      place-items: center;
+      color: #fff;
+      background: var(--parking-blue);
+      border-radius: .75rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0;
+      background: linear-gradient(120deg, #f2f7ff 0%, #e8f2ff 58%, #d7e9ff 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -7rem;
+      bottom: -13rem;
+      width: 32rem;
+      height: 32rem;
+      content: "";
+      background: rgba(13, 110, 253, .07);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-padding {
+      padding: 5rem 0;
+    }
+
+    .search-panel {
+      margin-top: -2.25rem;
+      position: relative;
+      z-index: 2;
+      border: 0;
+      border-radius: 1.25rem;
+      box-shadow: 0 1rem 2.5rem rgba(16, 42, 67, .1);
+    }
+
+    .form-select,
+    .btn {
+      min-height: 3rem;
+      border-radius: .75rem;
+    }
+
+    .parking-card {
+      height: 100%;
+      border: 1px solid #e6edf5;
+      border-radius: 1rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .parking-card:hover {
+      box-shadow: 0 .75rem 1.75rem rgba(16, 42, 67, .1);
+      transform: translateY(-4px);
+    }
+
+    .parking-icon {
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      flex: 0 0 auto;
+      place-items: center;
+      color: var(--parking-blue);
+      background: var(--parking-pale);
+      border-radius: .85rem;
+    }
+
+    .info-section {
+      background: var(--parking-pale);
+    }
+
+    .empty-state {
+      border: 1px dashed #b8cce4;
+      border-radius: 1rem;
+    }
+
+    footer {
+      background: var(--parking-navy);
+    }
+
+    @media (max-width: 767.98px) {
+      .hero {
+        padding: 4.5rem 0 5rem;
+      }
+
+      .section-padding {
+        padding: 3.75rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#home">
+        <span class="brand-mark"><i class="bi bi-p-square-fill" aria-hidden="true"></i></span>
+        <span>Smart Parking</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#find-parking">Find Parking</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="row justify-content-center">
+          <div class="col-lg-9 col-xl-8 text-center">
+            <span class="badge rounded-pill text-bg-primary-subtle text-primary-emphasis px-3 py-2 mb-3">A simpler way to park</span>
+            <h1 class="display-5 fw-bold mb-3" style="color: var(--parking-navy)">Find Your Parking Space in Coimbatore</h1>
+            <p class="lead text-secondary mb-4">Discover convenient parking locations around Coimbatore. Select your preferred area and find nearby parking places.</p>
+            <a class="btn btn-primary px-4" href="#find-parking">Find a parking place <i class="bi bi-arrow-down ms-1" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="find-parking" aria-labelledby="search-heading">
+      <div class="card search-panel">
+        <div class="card-body p-4 p-lg-5">
+          <div class="row align-items-end g-3">
+            <div class="col-lg-5">
+              <label class="form-label fw-semibold" for="areaSelect" id="search-heading">Choose your area</label>
+              <select class="form-select" id="areaSelect" aria-describedby="areaHelp" required>
+                <option value="" selected disabled>Select a Coimbatore area</option>
+                <option value="RS Puram">RS Puram</option>
+                <option value="Gandhipuram">Gandhipuram</option>
+                <option value="Ukkadam">Ukkadam</option>
+                <option value="Ganapathy">Ganapathy</option>
+                <option value="Saravanampatti">Saravanampatti</option>
+              </select>
+              <div id="areaHelp" class="form-text">Choose an area to see listed parking places.</div>
+            </div>
+            <div class="col-sm-8 col-lg-4">
+              <button class="btn btn-primary w-100" id="findButton" type="button">
+                <i class="bi bi-search me-2" aria-hidden="true"></i>Find Parking
+              </button>
+            </div>
+            <div class="col-sm-4 col-lg-3">
+              <button class="btn btn-outline-secondary w-100" id="resetButton" type="button">
+                <i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>Reset
+              </button>
+            </div>
+          </div>
+          <div class="text-danger small mt-2" id="selectionError" role="alert" hidden>Please select an area before searching.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" aria-labelledby="resultsHeading">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <p class="text-primary fw-semibold mb-1">Parking results</p>
+            <h2 class="h2 fw-bold mb-0" id="resultsHeading" style="color: var(--parking-navy)">Places around your area</h2>
+          </div>
+          <p class="text-secondary mb-0" id="resultCount" aria-live="polite"></p>
+        </div>
+        <div class="text-center py-5" id="loadingState" hidden aria-live="polite">
+          <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading parking places...</span></div>
+          <p class="text-secondary mt-3 mb-0">Finding parking places...</p>
+        </div>
+        <div class="row g-4" id="resultsContainer" aria-live="polite"></div>
+        <div class="empty-state text-center p-4 p-md-5" id="emptyState">
+          <i class="bi bi-geo-alt text-primary fs-1" aria-hidden="true"></i>
+          <h3 class="h5 mt-3">Choose an area to get started</h3>
+          <p class="text-secondary mb-0">Parking places will appear here after you search.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section section-padding" id="about">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8">
+            <span class="text-primary fw-semibold">About the project</span>
+            <h2 class="fw-bold mt-2 mb-3" style="color: var(--parking-navy)">Parking information, made easier</h2>
+            <p class="text-secondary mb-0">Coimbatore Smart Parking Finder helps residents and visitors discover listed parking places by area. We show only the parking details provided and avoid guessing about addresses, prices, hours, or live availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+      <div class="container">
+        <div class="row align-items-center justify-content-between g-4">
+          <div class="col-lg-7">
+            <span class="text-primary fw-semibold">Contact</span>
+            <h2 class="fw-bold mt-2 mb-3" style="color: var(--parking-navy)">Coimbatore, Tamil Nadu</h2>
+            <p class="text-secondary mb-0">Coimbatore Smart Parking Finder is an informational project to help you locate parking options around the city. Parking details should be confirmed with the location before your visit.</p>
+          </div>
+          <div class="col-lg-auto">
+            <div class="d-flex align-items-center gap-3">
+              <span class="parking-icon"><i class="bi bi-pin-map fs-4" aria-hidden="true"></i></span>
+              <div>
+                <div class="fw-semibold">Serving Coimbatore</div>
+                <div class="text-secondary small">Tamil Nadu, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 text-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div class="fw-semibold"><i class="bi bi-p-square-fill me-2" aria-hidden="true"></i>Smart Parking</div>
+      <div class="text-white-50 small">Coimbatore, Tamil Nadu</div>
+      <div class="text-white-50 small">&copy; <span id="currentYear"></span> Coimbatore Smart Parking Finder</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="intext.js"></script>
+</body>
+</html>
